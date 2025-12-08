@@ -18,16 +18,16 @@ var versionCmd = &cobra.Command{
 	Use: "version",
 	Short: "print version information",
 	Run: func (cmd *cobra.Command, args []string)  {
-		if jsonOutput {
-			data, _ := json.MarshalIndent(versionInfo, "", " ")
+		if cfg.Output == "json" {
+			data, _ := json.MarshalIndent(versionInfo, "", "  ")
 			fmt.Println(string(data))
-		}else{
-			fmt.Printf("mycli version: %s\n", versionInfo.Version)
-			fmt.Printf("git commit: %s\n", versionInfo.GitCommit)
-			fmt.Printf("build date: %s\n", versionInfo.BuildDate)
-			fmt.Printf("go version: %s\n", versionInfo.GoVersion)
-			fmt.Printf("platform: %s\n", versionInfo.Platform)
+			return
 		}
+		fmt.Printf("mycli version: %s\n", versionInfo.Version)
+		fmt.Printf("git commit: %s\n", versionInfo.GitCommit)
+		fmt.Printf("build date: %s\n", versionInfo.BuildDate)
+		fmt.Printf("go version: %s\n", versionInfo.GoVersion)
+		fmt.Printf("platform: %s\n", versionInfo.Platform)
 	},
 }
 
