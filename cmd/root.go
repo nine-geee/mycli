@@ -11,11 +11,12 @@ var debug bool
 var rootCmd = &cobra.Command{
 	Use:   "mycli",
 	Short: "My first CLI tool",
-	PersistentPreRun: func(cmd *cobra.Command, args []string) {
+	PersistentPreRun: func(cmd *cobra.Command, args []string)  {
 		if debug {
-			fmt.Printf("[DEBUG] running command: %s\n", cmd.Name())
+			fmt.Printf("[DEBUG] the running command is %s\n", cmd.Name())
 		}
 	},
+
 }
 
 func init() {
@@ -24,6 +25,7 @@ func init() {
 	rootCmd.AddCommand(helloCmd)
 	rootCmd.AddCommand(addCmd)
 	rootCmd.AddCommand(versionCmd)
+	rootCmd.AddCommand(echoCmd)
 }
 
 func Execute() {

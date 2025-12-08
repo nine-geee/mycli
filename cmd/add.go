@@ -17,6 +17,6 @@ var addCmd = &cobra.Command{
 }
 
 func init(){
-	addCmd.Flags().IntVar(&a, "a", 0, "first number" )
-	addCmd.Flags().IntVar(&b, "b", 0, "second number")
+	addCmd.Flags().IntVar(&a, "a", 0, "First number" )
+	addCmd.Flags().IntVar(&b, "b", 0, "Second number")
 }

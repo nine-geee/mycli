@@ -17,6 +17,10 @@ var helloCmd = &cobra.Command{
 		}else{
 			fmt.Printf("hello, %s!\n", name)
 		}
+
+		if debug{
+			fmt.Printf("[DEBUG]hello command args: %s\n", args)
+		}
 	},
 }
 
